@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #1e1b1d;
+  --color-primary: #9b1c31;
+  --color-primary-foreground: #ffffff;
+  --color-muted: #f6f3f3;
+  --color-muted-foreground: #686264;
+  --color-border: #e7e1e2;
+  --color-card: #ffffff;
+  --font-sans: var(--font-body), var(--font-kn), var(--font-hi), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-kn), var(--font-hi), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+  --radius: 0.75rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #1e1b1d;
+  background: #ffffff;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 3px solid #c87482;
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  color: #9b1c31;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s cubic-bezier(0.16, 1, 0.3, 1), transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: #9b1c31;
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #7d1527;
+}
+
+.btn-outline {
+  background: #ffffff;
+  border-color: #dfd8d9;
+  color: #2f2a2d;
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: #9b1c31;
+  color: #9b1c31;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #363033;
+}
+
+.field select,
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid #dfd8d9;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e1b1d;
+  transition: border-color 0.15s ease;
+}
+
+.field select:focus,
+.field input:focus,
+.field textarea:focus {
+  border-color: #9b1c31;
+}
+
+.field textarea {
+  padding-top: 12px;
+  min-height: 90px;
+}
+
+.section-title {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.nav-link {
+  color: #554f52;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: #9b1c31;
+}
+
+.soft-shadow {
+  box-shadow: 0 8px 28px rgba(48, 22, 27, 0.06);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep Leaflet map layers cleanly contained below fixed/dropdown overlays */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  border: 1px solid #e7e1e2;
+  box-shadow: 0 10px 30px rgba(30, 27, 29, 0.14) !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px !important;
+}
+
+@media (max-width: 700px) {
+  .container {
+    width: min(100% - 32px, 1180px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
